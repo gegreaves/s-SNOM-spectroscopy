@@ -24,6 +24,8 @@ def plot_spectrum(THzSpectrum, ax=None, harmonics=None, frequency_range=None,
 
     if harmonics is None:
         harmonics = [0, 1, 2, 3, 4, 5]
+    elif isinstance(harmonics, int):
+        harmonics = [harmonics]
     amplitude = THzSpectrum.amplitude
 
     label_ext = kwargs.pop("label", "")  # take label out
@@ -34,10 +36,11 @@ def plot_spectrum(THzSpectrum, ax=None, harmonics=None, frequency_range=None,
         phase = THzSpectrum.unwrapped_phase
 
     for n in harmonics:
+        label_prefix = f'n={n} - ' if len(harmonics) > 1 else ''
         ax_amp.plot(THzSpectrum.data['Frequency'],
-                    amplitude[f'O{n}'], label=f'n={n} - {label_ext}')
+                    amplitude[f'O{n}'], label=f'{label_prefix}{label_ext}')
         ax_phase.plot(THzSpectrum.data['Frequency'],
-                      phase[f'O{n}'], label=f'n={n} - {label_ext}')
+                      phase[f'O{n}'], label=f'{label_prefix}{label_ext}')
     ax_amp.set_ylabel('Amplitude')
     ax_amp.set_title(title)
     ax_phase.set_xlabel('Frequency (THz)')
@@ -68,13 +71,17 @@ def plot_waveform(THzWaveform, ax=None, harmonics=None, **kwargs):
 
     if harmonics is None:
         harmonics = [0, 1, 2, 3, 4, 5]
+    elif isinstance(harmonics, int):
+        harmonics = [harmonics]
 
     label_ext = kwargs.pop("label", "")  # take label out
     title = kwargs.pop("title", "THz Waveform")  # take title out
 
     for n in harmonics:
+        label_prefix = f'n={n} - ' if len(harmonics) > 1 else ''
         ax.plot(THzWaveform.data['Time (ps)'],
-                np.real(THzWaveform.data[f'O{n}']), label=f'n={n} - {label_ext}', **kwargs)
+                np.real(THzWaveform.data[f'O{n}']),
+                label=f'{label_prefix}{label_ext}', **kwargs)
     ax.set_xlabel('Time (ps)')
     ax.set_ylabel('Sampled waveform (a.u.)')
     ax.set_title(title)
