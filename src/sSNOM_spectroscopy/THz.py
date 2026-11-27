@@ -100,7 +100,6 @@ class THzWaveforms:
                                                                 metadata)
         return cls(waveforms, metadata)
 
-
     def apodise(self, window_type='tukey', alpha=None):
         """
         Apodise the waveform data for all waveforms using a specified window
