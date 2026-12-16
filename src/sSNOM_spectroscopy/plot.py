@@ -38,13 +38,15 @@ def plot_spectrum(THzSpectrum, ax=None, harmonics=None, frequency_range=None,
     for n in harmonics:
         label_prefix = f'n={n} - ' if len(harmonics) > 1 else ''
         ax_amp.plot(THzSpectrum.data['Frequency'],
-                    amplitude[f'O{n}'], label=f'{label_prefix}{label_ext}')
+                    amplitude[f'O{n}'], label=f'{label_prefix}{label_ext}',
+                    **kwargs)
         ax_phase.plot(THzSpectrum.data['Frequency'],
-                      phase[f'O{n}'], label=f'{label_prefix}{label_ext}')
-    ax_amp.set_ylabel('Amplitude')
+                      phase[f'O{n}'], label=f'{label_prefix}{label_ext}',
+                      **kwargs)
+    ax_amp.set_ylabel('Amplitude (a.u.)')
     ax_amp.set_title(title)
     ax_phase.set_xlabel('Frequency (THz)')
-    ax_phase.set_ylabel('Phase')
+    ax_phase.set_ylabel('Phase (rad)')
     # ax_phase.set_title('THz Spectrum - Phase')
 
     ax_amp.legend()
