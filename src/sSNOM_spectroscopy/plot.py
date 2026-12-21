@@ -116,3 +116,42 @@ def plot_window(window, ax=None, **kwargs):
     ax.set_title('Window Function')
 
     return fig, ax
+
+
+def plot_interferogram(Interferogram, ax=None, harmonics=None, **kwargs):
+    """
+    Plot the nanoFTIR interferogram.
+
+    Parameters:
+    - Interferogram: An instance of the Interferogram class.
+    - ax: A matplotlib Axes object. If None, a new figure and axes is created.
+
+    Returns:
+    - ax: The matplotlib Axes object containing the plot.
+    """
+
+    if ax is None:
+        fig, ax = plt.subplots()
+    else:
+        fig = ax.figure
+
+    if harmonics is None:
+        harmonics = [0, 1, 2, 3, 4, 5]
+    elif isinstance(harmonics, int):
+        harmonics = [harmonics]
+
+    label_ext = kwargs.pop("label", "")  # take label out
+    title = kwargs.pop("title", "Interferogram")  # take title out
+
+    for n in harmonics:
+        label_prefix = f'n={n} - ' if len(harmonics) > 1 else ''
+        ax.plot(Interferogram.data['M'],
+                np.real(Interferogram.data[f'O{n}']),
+                label=f'{label_prefix}{label_ext}', **kwargs)
+    ax.set_xlabel('M (a.u.)')
+    ax.set_ylabel('Sampled interferogram (a.u.)')
+    ax.set_title(title)
+
+    ax.legend()
+
+    return fig, ax
