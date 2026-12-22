@@ -43,8 +43,8 @@ def interpolate_M(data: pd.DataFrame) -> pd.DataFrame:
             'Run': run,
             'M': new_M,
         }
-
-        interpolated_values["Z"] = np.interp(new_M, group['M'], group["Z"])
+        if "Z" in group.columns:
+            interpolated_values["Z"] = np.interp(new_M, group['M'], group["Z"])
         for n in range(6):
             interpolated_values[f"O{n}"] = np.interp(new_M, group['M'],
                                                      group[f"O{n}"])
